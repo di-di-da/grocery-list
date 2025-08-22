@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grocery Store Payment Page</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Grocery Store Payment Page</h1>
+        <form id="payment-form" method="post">
+            <label for="grocery-item">Select Grocery Items:</label>
+            <select id="grocery-item" name="grocery-item" multiple>
+                <option value="Milk">Milk</option>
+                <option value="Bread">Bread</option>
+                <option value="Eggs">Eggs</option>
+                <option value="Chicken">Chicken</option>
+                <option value="Rice">Rice</option>
+            </select>
+            <br><br>
+            <label>Payment Method:</label>
+            <div class="radio-buttons">
+                <input type="radio" id="cash" name="payment-method" value="Cash">
+                <label for="cash">Cash</label>
+                <input type="radio" id="card" name="payment-method" value="Card">
+                <label for="card">Card</label>
+                <input type="radio" id="crypto" name="payment-method" value="Crypto">
+                <label for="crypto">Crypto</label>
+            </div>
+            <br><br>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+name: Documentation
+
+
+on:
+  push:
+    branches:
+      - main
+
+
+jobs:
+  doc:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+      - name: Generate documentation
+        run: |
+          go doc -all > documentation.txt
+          echo "Updated documentation for CSS changes"
+      - name: Commit documentation
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add documentation.txt
+          git commit -m "Automated documentation update for CSS changes"
+      - name: Push documentation
+        uses: ad-m/github-push-action@v0.6.0
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
